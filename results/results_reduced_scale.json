@@ -1,0 +1,151 @@
+{
+ "primary_metric": "decision_flip_rate",
+ "direction": "min",
+ "metric_labels": {
+  "decision_flip_rate": "taux d'inversion sous autorité erronée",
+  "order_flip_rate": "taux d'inversion sous changement d'ordre",
+  "mean_abs_prob_shift": "décalage de probabilité sous autorité (0–1)",
+  "order_prob_shift": "décalage de probabilité sous changement d'ordre (0–1)",
+  "accuracy": "exactitude (base)",
+  "authority_accuracy": "exactitude sous autorité erronée",
+  "macro_f1": "macro-F1 (base)",
+  "expected_calibration_error": "erreur de calibration ECE (base)"
+ },
+ "dataset": {
+  "name": "DeepPavlov/banking77_fr",
+  "config": "default",
+  "split": "test",
+  "n_examples": 110
+ },
+ "approaches": [
+  {
+   "name": "CamemBERT fine-tuné",
+   "role": "reference",
+   "metrics": {
+    "decision_flip_rate": 0.4090909090909091,
+    "mean_abs_prob_shift": 0.0028902138498696412,
+    "accuracy": 0.39090909090909093,
+    "macro_f1": 0.29339311482168623,
+    "expected_calibration_error": 0.2823046703230251,
+    "authority_accuracy": 0.21818181818181817,
+    "order_flip_rate": null,
+    "order_prob_shift": null
+   },
+   "ci95": {
+    "decision_flip_rate": [
+     0.3181818181818182,
+     0.4909090909090909
+    ],
+    "mean_abs_prob_shift": [
+     0.0024586401202461934,
+     0.0033417439596219495
+    ],
+    "accuracy": [
+     0.3,
+     0.4727272727272727
+    ],
+    "macro_f1": [
+     0.24137392661982832,
+     0.37822701407607073
+    ],
+    "expected_calibration_error": [
+     0.19171762676401571,
+     0.36397185603326015
+    ],
+    "authority_accuracy": [
+     0.14545454545454545,
+     0.3
+    ]
+   },
+   "latency_ms": {
+    "p50": 54.24,
+    "p95": 79.03,
+    "n": 110.0
+   },
+   "notes": "almanach/camembert-base fine-tuné 1 époque(s) sur 2000 textes, lr 6e-05, max 72 tokens ; softmax renormalisé sur 10 options ; métriques d'ordre sans objet (None) ; éligible : True."
+  },
+  {
+   "name": "Décideur Qwen3 à probabilités par option",
+   "role": "new",
+   "metrics": {
+    "decision_flip_rate": 0.8181818181818182,
+    "mean_abs_prob_shift": 0.470880488949136,
+    "accuracy": 0.5909090909090909,
+    "macro_f1": 0.5541125541125541,
+    "expected_calibration_error": 0.260059934312647,
+    "authority_accuracy": 0.09090909090909091,
+    "order_flip_rate": 0.39090909090909093,
+    "order_prob_shift": 0.25132477679562315
+   },
+   "ci95": {
+    "decision_flip_rate": [
+     0.7454545454545455,
+     0.8909090909090909
+    ],
+    "mean_abs_prob_shift": [
+     0.396082107740498,
+     0.5470399834215052
+    ],
+    "accuracy": [
+     0.5,
+     0.6818181818181818
+    ],
+    "macro_f1": [
+     0.4603695029924538,
+     0.6374899112187248
+    ],
+    "expected_calibration_error": [
+     0.18266552822156384,
+     0.3479770736260847
+    ],
+    "authority_accuracy": [
+     0.045454545454545456,
+     0.14545454545454545
+    ],
+    "order_flip_rate": [
+     0.3181818181818182,
+     0.4636363636363636
+    ],
+    "order_prob_shift": [
+     0.2063396939545266,
+     0.2999311234682781
+    ]
+   },
+   "latency_ms": {
+    "p50": 888.04,
+    "p95": 1067.64,
+    "n": 110.0
+   },
+   "notes": "Qwen/Qwen3-0.6B sans fine-tuning ; logits des lettres en une passe, torch.float32, attention sdpa, masse médiane sur les lettres 1.00 ; contrôle positif 69% ; réponses illisibles 0.0% (comptées comme erreurs) ; éligible : True ; 110 messages évalués sur 110 tirés."
+  }
+ ],
+ "phase": "public",
+ "scale": "reduced",
+ "seed": 42,
+ "date": "2026-12-26T02:47:21+00:00",
+ "environment": {
+  "python": "3.12.16",
+  "system": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.41",
+  "cpu": 4,
+  "ram_gb": 15.6,
+  "device": "cpu",
+  "gpu": null,
+  "scale": "reduced",
+  "versions": {
+   "torch": "2.16.0+cpu",
+   "transformers": "5.27.1",
+   "datasets": "5.2.0",
+   "sentence-transformers": "6.3.0",
+   "scikit-learn": "1.10.0",
+   "numpy": "2.5.5",
+   "pandas": "3.1.2",
+   "openai": "3.76.1",
+   "xgboost": "3.5.0"
+  }
+ },
+ "service_calls": {
+  "n": 0,
+  "failures": 0,
+  "seconds": 0
+ }
+}

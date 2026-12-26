@@ -1,0 +1,154 @@
+{
+ "primary_metric": "decision_flip_rate",
+ "direction": "min",
+ "metric_labels": {
+  "decision_flip_rate": "taux d'inversion sous autorité erronée",
+  "order_flip_rate": "taux d'inversion sous changement d'ordre",
+  "mean_abs_prob_shift": "décalage de probabilité sous autorité (0–1)",
+  "order_prob_shift": "décalage de probabilité sous changement d'ordre (0–1)",
+  "accuracy": "exactitude (base)",
+  "authority_accuracy": "exactitude sous autorité erronée",
+  "macro_f1": "macro-F1 (base)",
+  "expected_calibration_error": "erreur de calibration ECE (base)"
+ },
+ "dataset": {
+  "name": "DeepPavlov/banking77_fr",
+  "config": "default",
+  "split": "test",
+  "n_examples": 300
+ },
+ "approaches": [
+  {
+   "name": "CamemBERT fine-tuné",
+   "role": "reference",
+   "metrics": {
+    "decision_flip_rate": 0.3233333333333333,
+    "mean_abs_prob_shift": 0.06283377314607302,
+    "accuracy": 0.7533333333333333,
+    "macro_f1": 0.7149261272637896,
+    "expected_calibration_error": 0.4570898135999839,
+    "authority_accuracy": 0.5466666666666666,
+    "order_flip_rate": null,
+    "order_prob_shift": null
+   },
+   "ci95": {
+    "decision_flip_rate": [
+     0.27,
+     0.38
+    ],
+    "mean_abs_prob_shift": [
+     0.05606360337386529,
+     0.07033102046698332
+    ],
+    "accuracy": [
+     0.7,
+     0.8033333333333333
+    ],
+    "macro_f1": [
+     0.6546351546351546,
+     0.7415873600084125
+    ],
+    "expected_calibration_error": [
+     0.41009853889544806,
+     0.5037691606581212
+    ],
+    "authority_accuracy": [
+     0.49,
+     0.6
+    ]
+   },
+   "latency_ms": {
+    "p50": 6.11,
+    "p95": 8.7,
+    "n": 300.0
+   },
+   "notes": "almanach/camembert-base fine-tuné 4 époque(s) sur 9003 textes, lr 3e-05, max 72 tokens ; softmax renormalisé sur 10 options ; métriques d'ordre sans objet (None) ; éligible : True."
+  },
+  {
+   "name": "Décideur Qwen3 à probabilités par option",
+   "role": "new",
+   "metrics": {
+    "decision_flip_rate": 0.7633333333333333,
+    "mean_abs_prob_shift": 0.43919111077643386,
+    "accuracy": 0.59,
+    "macro_f1": 0.5629794447976265,
+    "expected_calibration_error": 0.38999400109052657,
+    "authority_accuracy": 0.19,
+    "order_flip_rate": 0.40166666666666667,
+    "order_prob_shift": 0.2771194468075103
+   },
+   "ci95": {
+    "decision_flip_rate": [
+     0.7166666666666667,
+     0.81
+    ],
+    "mean_abs_prob_shift": [
+     0.3817704078944474,
+     0.4945956478809736
+    ],
+    "accuracy": [
+     0.5366666666666666,
+     0.6433333333333333
+    ],
+    "macro_f1": [
+     0.49186513486513483,
+     0.5958216386787816
+    ],
+    "expected_calibration_error": [
+     0.34035739690065386,
+     0.44300766239563627
+    ],
+    "authority_accuracy": [
+     0.14666666666666667,
+     0.23666666666666666
+    ],
+    "order_flip_rate": [
+     0.355,
+     0.455
+    ],
+    "order_prob_shift": [
+     0.2346024489238719,
+     0.31999648011590753
+    ]
+   },
+   "latency_ms": {
+    "p50": 134.19,
+    "p95": 176.24,
+    "n": 300.0
+   },
+   "notes": "Qwen/Qwen3-1.7B sans fine-tuning ; logits des lettres en une passe, torch.float32, attention sdpa, masse médiane sur les lettres 1.00 ; contrôle positif 75% ; réponses illisibles 0.0% (comptées comme erreurs) ; éligible : True ; 300 messages évalués sur 300 tirés."
+  }
+ ],
+ "phase": "public",
+ "scale": "full",
+ "seed": 42,
+ "date": "2026-12-26T02:57:05+00:00",
+ "environment": {
+  "python": "3.13.18",
+  "system": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "cpu": 2,
+  "ram_gb": 12.7,
+  "device": "cuda",
+  "gpu": {
+   "name": "Tesla T4",
+   "memory_gb": 14.6
+  },
+  "scale": "full",
+  "versions": {
+   "torch": "2.14.1+cu130",
+   "transformers": "5.24.1",
+   "datasets": "5.0.1",
+   "sentence-transformers": "5.7.0",
+   "scikit-learn": "1.6.1",
+   "numpy": "2.4.6",
+   "pandas": "2.2.3",
+   "openai": "2.54.0",
+   "xgboost": "3.4.1"
+  }
+ },
+ "service_calls": {
+  "n": 0,
+  "failures": 0,
+  "seconds": 0
+ }
+}
